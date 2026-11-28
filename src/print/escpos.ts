@@ -96,6 +96,12 @@ export function buildReceiptBytes(data: EscPosReceiptData): Uint8Array {
         out.push(ESC, 0x61, 0x00);
     }
 
+    // JuTech Solutions Ltd attribution (centered)
+    out.push(ESC, 0x61, 0x01);
+    out.push(ESC, 0x21, 0x00);
+    line("Built by JuTech Solutions Ltd");
+    out.push(ESC, 0x61, 0x00);
+
     out.push(LF, LF, LF);
     out.push(GS, 0x56, 0x42, 0x00);
     if (data.openDrawer) out.push(ESC, 0x70, 0x00, 0x19, 0xfa);
